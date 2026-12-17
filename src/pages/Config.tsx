@@ -99,8 +99,8 @@ function Integracoes() {
       {erro && <div className="aviso erro">Não foi possível verificar o servidor: {erro}</div>}
       <ul className="lista-simples">
         <Item ok={!!status} nome="Licitações (PNCP), notícias e CNPJ" desc="gratuitas, já funcionam" />
-        <Item ok={status?.ia} nome="Busca de leads com IA" desc="variável ANTHROPIC_API_KEY" />
-        <Item ok={status?.hunter} nome="Decisores e e-mails corporativos (Hunter.io)" desc="variável HUNTER_API_KEY" />
+        <Item ok={status?.ia} nome="Busca de leads com IA (opcional, paga)" desc="aparece em Gerar leads se a variável ANTHROPIC_API_KEY for cadastrada" />
+        <Item ok={status?.hunter} nome="Decisores e e-mails corporativos (opcional, Hunter.io)" desc="aparece na ficha da conta se a variável HUNTER_API_KEY for cadastrada" />
         <Item ok={status?.senha} nome="Senha de acesso às buscas" desc="variável APP_SENHA (recomendado: impede que estranhos usem seus créditos)" />
       </ul>
       {status?.senha && (
@@ -111,7 +111,7 @@ function Integracoes() {
         </div>
       )}
       <details className="pequeno" style={{ marginTop: '.8rem' }}>
-        <summary>Como ativar as integrações</summary>
+        <summary>Como ativar as integrações opcionais</summary>
         <ol>
           <li>Na Vercel, abra o projeto → <b>Settings → Environment Variables</b>.</li>
           <li><b>ANTHROPIC_API_KEY</b>: crie a chave em console.anthropic.com (API Keys) e adicione créditos. Cada busca com IA consome créditos conforme o número de buscas e o tamanho da resposta (o consumo aparece no resultado).</li>

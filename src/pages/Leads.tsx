@@ -12,7 +12,7 @@ import { Campo } from '../components/ui'
 type Aba = 'ia' | 'licitacoes' | 'noticias' | 'cnpj'
 
 export function Leads({ estado, atualizar, abrirConta }: { estado: Estado; atualizar: Atualizar; abrirConta: (c: Conta) => void }) {
-  const [aba, setAba] = useState<Aba>('ia')
+  const [aba, setAba] = useState<Aba>('licitacoes')
   const [status, setStatus] = useState<StatusIntegracoes | null>(null)
   useEffect(() => {
     chamar<StatusIntegracoes>('/api/status').then(setStatus).catch(() => setStatus(null))
@@ -29,15 +29,16 @@ export function Leads({ estado, atualizar, abrirConta }: { estado: Estado; atual
       <header className="pag-cab">
         <div>
           <h1>Gerar leads</h1>
-          <p className="muted">O sistema pesquisa empresas, projetos, licitações e contatos e adiciona os leads direto na base.</p>
+          <p className="muted">O sistema busca licitações, sinais de investimento e dados de empresas e adiciona os leads direto na base.</p>
         </div>
       </header>
       <nav className="abas">
         {([
-          ['ia', 'Busca com IA'],
           ['licitacoes', 'Licitações abertas'],
           ['noticias', 'Sinais de investimento'],
           ['cnpj', 'Consultar CNPJ'],
+          // A busca com IA só aparece quando ANTHROPIC_API_KEY está cadastrada na Vercel.
+          ...(status?.ia ? [['ia', 'Busca com IA']] : []),
         ] as [Aba, string][]).map(([k, r]) => (
           <button key={k} className={aba === k ? 'ativa' : ''} onClick={() => setAba(k)}>{r}</button>
         ))}

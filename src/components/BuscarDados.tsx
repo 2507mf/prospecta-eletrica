@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Conta } from '../types'
-import { chamar, decisorParaContato, type DadosCNPJ, type Decisor, type Noticia } from '../api'
+import { chamar, decisorParaContato, type DadosCNPJ, type Decisor, type Noticia, type StatusIntegracoes } from '../api'
 import { fmtData } from '../store'
 import { Campo } from './ui'
 
@@ -8,10 +8,15 @@ type Set = <K extends keyof Conta>(k: K, v: Conta[K]) => void
 
 /** Aba da ficha da conta que busca dados dentro do próprio sistema. */
 export function BuscarDados({ c, set }: { c: Conta; set: Set }) {
+  const [status, setStatus] = useState<StatusIntegracoes | null>(null)
+  useEffect(() => {
+    chamar<StatusIntegracoes>('/api/status').then(setStatus).catch(() => setStatus(null))
+  }, [])
   return (
     <div>
       <SecaoCNPJ c={c} set={set} />
-      <SecaoDecisores c={c} set={set} />
+      {/* Só aparece quando HUNTER_API_KEY está cadastrada na Vercel. */}
+      {status?.hunter && <SecaoDecisores c={c} set={set} />}
       <SecaoNoticias c={c} set={set} />
     </div>
   )
