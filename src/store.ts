@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Conta, Estado, Classe, Interacao, Tarefa } from './types'
-import { estadoInicial, uid } from './data/seed'
+import { estadoInicial, uid, CAMPOS_NOVOS } from './data/seed'
 import { CADENCIA, CRITERIOS } from './data/catalogo'
 
 const CHAVE = 'prospecta-eletrica:v1'
@@ -11,6 +11,7 @@ function carregar(): Estado {
     if (bruto) {
       const e = JSON.parse(bruto) as Estado
       const base = estadoInicial()
+      e.contas = (e.contas ?? []).map((c) => ({ ...CAMPOS_NOVOS(), ...c }))
       return { ...base, ...e, perfil: { ...base.perfil, ...e.perfil }, metas: { ...base.metas, ...e.metas } }
     }
   } catch {

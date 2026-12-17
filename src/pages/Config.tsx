@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { chamar, lerSenha, salvarSenha, type StatusIntegracoes } from '../api'
 import type { Estado, Metas, Perfil } from '../types'
 import { estadoInicial, contasIniciais } from '../data/seed'
 import { exportarCSV, exportarJSON, type Atualizar } from '../store'
@@ -48,6 +49,8 @@ export function Config({ estado, atualizar }: { estado: Estado; atualizar: Atual
         </div>
       </section>
 
+      <Integracoes />
+
       <section className="painel">
         <h2>Metas mensais</h2>
         <div className="form-grade">
@@ -77,5 +80,47 @@ export function Config({ estado, atualizar }: { estado: Estado; atualizar: Atual
         </div>
       </section>
     </div>
+  )
+}
+
+function Item({ ok, nome, desc }: { ok?: boolean; nome: string; desc: string }) {
+  return <li><span className={'selo ' + (ok ? 'classe-A' : 'classe-C')}>{ok ? '✓' : '–'}</span> <b>{nome}</b> <span className="muted pequeno">{desc}</span></li>
+}
+
+function Integracoes() {
+  const [status, setStatus] = useState<StatusIntegracoes | null>(null)
+  const [erro, setErro] = useState('')
+  const [senha, setSenha] = useState(lerSenha())
+  const verificar = () => chamar<StatusIntegracoes>('/api/status').then((s) => { setStatus(s); setErro('') }).catch((e) => setErro((e as Error).message))
+  useEffect(() => { verificar() }, [])
+  return (
+    <section className="painel">
+      <h2>Integrações de busca</h2>
+      {erro && <div className="aviso erro">Não foi possível verificar o servidor: {erro}</div>}
+      <ul className="lista-simples">
+        <Item ok={!!status} nome="Licitações (PNCP), notícias e CNPJ" desc="gratuitas, já funcionam" />
+        <Item ok={status?.ia} nome="Busca de leads com IA" desc="variável ANTHROPIC_API_KEY" />
+        <Item ok={status?.hunter} nome="Decisores e e-mails corporativos (Hunter.io)" desc="variável HUNTER_API_KEY" />
+        <Item ok={status?.senha} nome="Senha de acesso às buscas" desc="variável APP_SENHA (recomendado: impede que estranhos usem seus créditos)" />
+      </ul>
+      {status?.senha && (
+        <div className="form-grade" style={{ marginTop: '.8rem' }}>
+          <Campo label="Senha de acesso (a mesma da variável APP_SENHA)">
+            <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} onBlur={() => salvarSenha(senha)} />
+          </Campo>
+        </div>
+      )}
+      <details className="pequeno" style={{ marginTop: '.8rem' }}>
+        <summary>Como ativar as integrações</summary>
+        <ol>
+          <li>Na Vercel, abra o projeto → <b>Settings → Environment Variables</b>.</li>
+          <li><b>ANTHROPIC_API_KEY</b>: crie a chave em console.anthropic.com (API Keys) e adicione créditos. Cada busca com IA consome créditos conforme o número de buscas e o tamanho da resposta (o consumo aparece no resultado).</li>
+          <li><b>HUNTER_API_KEY</b>: crie conta em hunter.io (há plano gratuito com buscas mensais limitadas) e copie a chave em API.</li>
+          <li><b>APP_SENHA</b>: invente uma senha e digite a mesma aqui nesta tela.</li>
+          <li>Depois de salvar as variáveis, vá em <b>Deployments → ⋯ → Redeploy</b> para elas valerem.</li>
+        </ol>
+      </details>
+      <button className="btn" onClick={verificar}>Verificar novamente</button>
+    </section>
   )
 }

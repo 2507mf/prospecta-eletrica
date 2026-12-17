@@ -96,17 +96,17 @@ export const BUSCAS_EMPRESA = [
 ]
 
 export const BUSCAS_MERCADO = [
-  'expansão mineradora Pará',
-  'nova planta industrial Pará',
-  'novo frigorífico Pará',
+  'mineradora expansão "Pará"',
+  'nova fábrica OR nova planta industrial "Pará"',
+  'frigorífico investimento "Pará"',
   'investimento Barcarena indústria',
-  'projeto mineração Carajás expansão',
-  'licenciamento ambiental SEMAS Pará novo empreendimento',
-  'data center em construção Norte Brasil',
-  'terminal portuário Pará expansão',
-  'licitação subestação elétrica Pará',
-  'compra transformador média tensão Pará',
-  'instalação subestação abrigada Pará',
+  'Carajás projeto mineração expansão',
+  'licenciamento ambiental SEMAS "Pará" empreendimento',
+  'data center Belém OR "Pará"',
+  'terminal portuário expansão "Pará"',
+  'subestação energia obra "Pará"',
+  'Equatorial Pará subestação investimento',
+  'Vale OR Hydro OR Alcoa OR MRN investimento "Pará"',
 ]
 
 export const PERGUNTAS = [

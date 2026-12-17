@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { Conta, Contato, Estado } from '../types'
-import { CRITERIOS, NECESSIDADES, SEGMENTOS, SITUACOES, BUSCAS_EMPRESA, CARGOS } from '../data/catalogo'
-import { uid } from '../data/seed'
+import { CRITERIOS, NECESSIDADES, SEGMENTOS, SITUACOES } from '../data/catalogo'
+import { uid, CAMPOS_NOVOS } from '../data/seed'
 import { classe, fmtData, gerarCadencia, hoje, pontuacao, sincronizarProxima, type Atualizar } from '../store'
-import { Campo, Modal, Qualif, linkGoogle, linkLinkedin } from './ui'
+import { Campo, Modal, Qualif } from './ui'
+import { BuscarDados } from './BuscarDados'
 import { InteracaoForm } from './InteracaoForm'
 
 type Aba = 'dados' | 'qualif' | 'contatos' | 'historico' | 'pesquisa'
@@ -16,6 +17,7 @@ export function novaConta(): Conta {
     necessidades: [], contratacao: 'A descobrir', epc: '', portal: '', portalStatus: 'Não iniciado', potencial: 'Médio',
     criterios: { projetoAnunciado: false, expansaoConfirmada: false, contatoTecnico: false, cadastrandoFornecedores: false, compatibilidade: true },
     situacao: 'Prospect', contatos: [], ultimoContato: '', proximaAcao: '', prazo: '', notas: '', criadoEm: hoje(), verificado: false,
+    ...CAMPOS_NOVOS(), origem: 'Manual',
   }
 }
 
@@ -54,7 +56,6 @@ export function ContaEditor({ estado, atualizar, inicial, onFechar }: { estado: 
 
   const interacoes = estado.interacoes.filter((i) => i.contaId === c.id).sort((a, b) => b.data.localeCompare(a.data))
   const tarefas = estado.tarefas.filter((t) => t.contaId === c.id).sort((a, b) => a.data.localeCompare(b.data))
-  const local = [c.unidade, c.municipio].filter(Boolean).join(', ')
 
   return (
     <Modal titulo={existe ? c.empresa || 'Conta' : 'Nova conta'} onFechar={onFechar} largo>
@@ -69,7 +70,7 @@ export function ContaEditor({ estado, atualizar, inicial, onFechar }: { estado: 
           ['qualif', 'Qualificação'],
           ['contatos', `Contatos (${c.contatos.length})`],
           ['historico', `Histórico (${interacoes.length})`],
-          ['pesquisa', 'Pesquisar'],
+          ['pesquisa', 'Buscar dados'],
         ] as [Aba, string][]).map(([k, r]) => (
           <button key={k} className={aba === k ? 'ativa' : ''} onClick={() => setAba(k)}>{r}</button>
         ))}
@@ -85,6 +86,10 @@ export function ContaEditor({ estado, atualizar, inicial, onFechar }: { estado: 
           </Campo>
           <Campo label="Unidade (mina, fábrica, terminal, obra)"><input value={c.unidade} onChange={(e) => set('unidade', e.target.value)} /></Campo>
           <Campo label="Município"><input value={c.municipio} onChange={(e) => set('municipio', e.target.value)} /></Campo>
+          <Campo label="CNPJ"><input value={c.cnpj} onChange={(e) => set('cnpj', e.target.value)} /></Campo>
+          <Campo label="Site"><input value={c.site} onChange={(e) => set('site', e.target.value)} placeholder="empresa.com.br" /></Campo>
+          <Campo label="Telefone da empresa"><input value={c.telefone} onChange={(e) => set('telefone', e.target.value)} /></Campo>
+          <Campo label="E-mail da empresa"><input value={c.email} onChange={(e) => set('email', e.target.value)} /></Campo>
           <Campo label="UF"><input value={c.uf} maxLength={2} onChange={(e) => set('uf', e.target.value.toUpperCase())} /></Campo>
           <Campo label="Potencial">
             <select value={c.potencial} onChange={(e) => set('potencial', e.target.value as Conta['potencial'])}>
@@ -125,6 +130,12 @@ export function ContaEditor({ estado, atualizar, inicial, onFechar }: { estado: 
           <Campo label="Próxima ação"><input value={c.proximaAcao} onChange={(e) => set('proximaAcao', e.target.value)} placeholder="Ligação, visita, cadastro, proposta" /></Campo>
           <Campo label="Prazo"><input type="date" value={c.prazo} onChange={(e) => set('prazo', e.target.value)} /></Campo>
           <Campo label="Último contato"><input type="date" value={c.ultimoContato} onChange={(e) => set('ultimoContato', e.target.value)} /></Campo>
+          {c.fontes.length > 0 && (
+            <div className="campo largo">
+              <span>Fontes do lead</span>
+              <div className="fontes pequeno">{c.fontes.map((f, i) => <a key={i} href={f.url} target="_blank" rel="noreferrer">{f.titulo || f.url}</a>)}</div>
+            </div>
+          )}
           <Campo label="Notas" largo><textarea rows={3} value={c.notas} onChange={(e) => set('notas', e.target.value)} /></Campo>
           <label className="check largo"><input type="checkbox" checked={c.verificado} onChange={(e) => set('verificado', e.target.checked)} /> Dados da conta verificados (unidade, município e projeto confirmados)</label>
         </div>
@@ -193,26 +204,7 @@ export function ContaEditor({ estado, atualizar, inicial, onFechar }: { estado: 
         </div>
       )}
 
-      {aba === 'pesquisa' && (
-        <div>
-          <p className="muted">Procure sinais de investimento e os decisores. Os links abrem em nova aba.</p>
-          <h3>Sinais de necessidade (Google)</h3>
-          <div className="links">
-            {BUSCAS_EMPRESA.map((b) => {
-              const q = `"${c.empresa}" ${b} ${c.municipio && c.municipio !== 'A confirmar' ? c.municipio : 'Pará'}`
-              return <a key={b} href={linkGoogle(q)} target="_blank" rel="noreferrer">{b}</a>
-            })}
-            <a href={linkGoogle(`"${c.empresa}" Pará investimento`, true)} target="_blank" rel="noreferrer">Notícias recentes</a>
-          </div>
-          <h3>Decisores (LinkedIn)</h3>
-          <div className="links">
-            {CARGOS.map((cargo) => (
-              <a key={cargo} href={linkLinkedin(`${c.empresa} ${cargo}`)} target="_blank" rel="noreferrer">{cargo}</a>
-            ))}
-          </div>
-          {local && <p className="muted pequeno">Unidade: {local}</p>}
-        </div>
-      )}
+      {aba === 'pesquisa' && <BuscarDados c={c} set={set} />}
 
       <div className="modal-rodape">
         {existe && <button className="btn perigo" onClick={excluir}>Excluir</button>}

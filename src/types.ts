@@ -62,6 +62,17 @@ export interface Conta {
   notas: string
   criadoEm: string
   verificado: boolean
+  cnpj: string
+  site: string
+  telefone: string
+  email: string
+  fontes: Fonte[]
+  origem: string
+}
+
+export interface Fonte {
+  titulo: string
+  url: string
 }
 
 export interface Interacao {

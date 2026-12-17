@@ -44,6 +44,7 @@ export function Contas({ estado, abrirConta }: { estado: Estado; abrirConta: (c:
           <p className="muted">{lista.length} de {estado.contas.length} contas</p>
         </div>
         <div className="linha-acoes">
+          <a className="btn" href="#/leads">⚡ Gerar leads</a>
           <button className="btn" onClick={() => exportarCSV(estado)}>Exportar planilha (CSV)</button>
           <button className="btn primario" onClick={() => abrirConta(novaConta())}>+ Nova conta</button>
         </div>
@@ -88,7 +89,7 @@ export function Contas({ estado, abrirConta }: { estado: Estado; abrirConta: (c:
             {lista.map((c) => (
               <tr key={c.id} onClick={() => abrirConta(c)} className="clicavel">
                 <td><Qualif conta={c} /></td>
-                <td><b>{c.empresa}</b>{!c.verificado && <span className="tag cinza" title="Dados ainda não verificados">a verificar</span>}<div className="muted pequeno">{c.unidade}</div></td>
+                <td><b>{c.empresa}</b>{c.origem && c.origem !== 'Lista inicial' && c.origem !== 'Manual' && <span className="tag">{c.origem}</span>}{!c.verificado && <span className="tag cinza" title="Dados ainda não verificados">a verificar</span>}<div className="muted pequeno">{c.unidade}</div></td>
                 <td className="pequeno">{c.segmento}</td>
                 <td className="pequeno">{c.municipio}{c.uf && `/${c.uf}`}</td>
                 <td className="pequeno">{c.projeto || <span className="muted">—</span>}</td>

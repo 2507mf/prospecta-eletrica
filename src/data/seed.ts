@@ -54,6 +54,8 @@ const LISTA: SeedConta[] = [
   ['EPCistas das expansões de mineração', 'Construtoras e EPCistas', 'Identificar contratadas de Vale, Hydro, Alcoa e MRN', 'Pará', NEC_EPC, 'Alto'],
 ]
 
+export const CAMPOS_NOVOS = () => ({ cnpj: '', site: '', telefone: '', email: '', fontes: [] as Conta['fontes'], origem: '' })
+
 export function contasIniciais(): Conta[] {
   const hoje = hojeISO()
   return LISTA.map(([empresa, segmento, unidade, municipio, necessidades, potencial]) => ({
@@ -85,6 +87,8 @@ export function contasIniciais(): Conta[] {
     notas: 'Conta da lista inicial: confirmar unidade, projetos em andamento e contatos.',
     criadoEm: hoje,
     verificado: false,
+    ...CAMPOS_NOVOS(),
+    origem: 'Lista inicial',
   }))
 }
 

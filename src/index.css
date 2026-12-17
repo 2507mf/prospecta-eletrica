@@ -226,3 +226,22 @@ select.mini { padding: .15rem .3rem; font-size: .75rem; margin-top: .2rem; }
 @media print {
   .lateral, .btn-menu, .btn { display: none !important; }
 }
+
+/* Gerar leads */
+.aviso.erro { background: #fff1f1; border-color: #f5c2c2; color: #8a1c1c; }
+code { background: #eef2f6; padding: 0 .3rem; border-radius: 4px; font-size: .85em; }
+.leads { display: grid; gap: .7rem; }
+.lead { border: 1px solid var(--borda); border-radius: var(--raio); padding: .8rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+.lead.marcado { border-color: #9cc7e6; background: #f7fbfe; }
+.lead-topo { display: flex; gap: .6rem; align-items: flex-start; flex-wrap: wrap; }
+.lead p { margin: 0; }
+.sinal { background: #fffbeb; border-left: 3px solid var(--amarelo); padding: .3rem .6rem; border-radius: 0 6px 6px 0; font-size: .9rem; }
+.dados-lead { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.fontes { display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: center; }
+.fontes a { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-chips .chip { font-size: .72rem; padding: .1rem .5rem; cursor: default; }
+.secao { border-top: 1px solid var(--borda); padding-top: .4rem; margin-bottom: 1rem; }
+.secao:first-child { border-top: 0; padding-top: 0; }
+.empresa-noticia { width: 180px; padding: .3rem .5rem; font-size: .85rem; }
+.lista-simples li.noticia { flex-wrap: wrap; }
+details summary { cursor: pointer; color: var(--azul-2); }

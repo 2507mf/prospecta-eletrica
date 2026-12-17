@@ -6,7 +6,7 @@ import { Painel } from './pages/Painel'
 import { Contas } from './pages/Contas'
 import { Funil } from './pages/Funil'
 import { Agenda } from './pages/Agenda'
-import { Pesquisa } from './pages/Pesquisa'
+import { Leads } from './pages/Leads'
 import { Portais } from './pages/Portais'
 import { Abordagem } from './pages/Abordagem'
 import { Rotina, Kit } from './pages/Rotina'
@@ -14,10 +14,10 @@ import { Config } from './pages/Config'
 
 const PAGINAS = [
   ['painel', 'Painel', '◧'],
+  ['leads', 'Gerar leads', '⚡'],
   ['contas', 'Contas-alvo', '▤'],
   ['funil', 'Funil', '▥'],
   ['agenda', 'Agenda', '◷'],
-  ['pesquisa', 'Pesquisa', '⌕'],
   ['portais', 'Portais', '⇱'],
   ['abordagem', 'Abordagem', '✉'],
   ['rotina', 'Rotina semanal', '☑'],
@@ -66,7 +66,7 @@ export default function App() {
         {pagina === 'contas' && <Contas estado={estado} abrirConta={setEditando} />}
         {pagina === 'funil' && <Funil {...props} />}
         {pagina === 'agenda' && <Agenda {...props} />}
-        {pagina === 'pesquisa' && <Pesquisa />}
+        {pagina === 'leads' && <Leads {...props} />}
         {pagina === 'portais' && <Portais estado={estado} atualizar={atualizar} />}
         {pagina === 'abordagem' && <Abordagem estado={estado} />}
         {pagina === 'rotina' && <Rotina estado={estado} atualizar={atualizar} />}

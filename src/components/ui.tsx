@@ -86,10 +86,6 @@ export function Barra({ valor, meta }: { valor: number; meta: number }) {
   )
 }
 
-export const linkGoogle = (q: string, noticias = false) =>
-  `https://www.google.com/search?q=${encodeURIComponent(q)}${noticias ? '&tbm=nws' : ''}`
-export const linkLinkedin = (q: string) => `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(q)}`
-export const linkPNCP = (q: string) => `https://pncp.gov.br/app/editais?q=${encodeURIComponent(q)}&status=recebendo_proposta&pagina=1`
 export const soDigitos = (s: string) => s.replace(/\D/g, '')
 export const linkWhats = (tel: string, texto: string) => {
   let d = soDigitos(tel)
